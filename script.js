@@ -396,16 +396,204 @@ function makeMobileReveal(items, className) {
   update();
 })();
 
-// Spotlight hover: glow follows the cursor across cards
+// Showcase hero: curved, auto-scrolling, draggable carousel of client sites.
+// Geometry is in 1440-wide design units: each card's width, edge heights and
+// vertical centre come from its distance to the centre line, like looking at
+// the inside of a cylinder. Cards are rounded quads drawn with clip-path.
 (function () {
-  if (REDUCED_MOTION) return;
-  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll('.spotlight').forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      var rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  var band = document.getElementById('scBand');
+  var track = document.getElementById('scTrack');
+  if (!band || !track) return;
+  document.documentElement.classList.add('sc-js');
+
+  var N = 15;          // cards in the loop (the client sites repeat)
+  var P = 196;         // pitch between card centres, in units
+  var L = N * P;       // loop length
+  var CX = 720;        // centre line of the 1440-unit frame
+  var SPEED = -50;     // auto-scroll, units per second (right to left)
+
+  var originals = Array.prototype.slice.call(track.querySelectorAll('.sc-card'));
+  if (!originals.length) return;
+  var cards = [];
+  for (var i = 0; i < N; i++) {
+    var el;
+    if (i < originals.length) {
+      el = originals[i];
+    } else {
+      el = originals[i % originals.length].cloneNode(true);
+      el.setAttribute('aria-hidden', 'true');
+      el.setAttribute('tabindex', '-1');
+      track.appendChild(el);
+    }
+    cards.push({ el: el, tag: el.querySelector('.sc-tag'), hidden: false });
+  }
+
+  // Fade each screenshot in once it has loaded
+  track.querySelectorAll('img').forEach(function (img) {
+    function done() { img.classList.add('is-loaded'); }
+    if (img.complete && img.naturalWidth) done();
+    else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  });
+
+  // ---- Measurements ----
+  var u = 1, bandW = 0, leftU = 0, topU = 0;
+  function measure() {
+    bandW = band.clientWidth;
+    var bandH = band.clientHeight;
+    if (window.innerWidth <= 820) {
+      u = Math.min(bandW / 640, bandH / 330);  // phone: 640-unit scale
+      topU = 687 - bandH / (2 * u);
+    } else {
+      u = bandH / 420;                        // desktop: band is 420 units tall
+      topU = 470;
+    }
+    leftU = CX - bandW / (2 * u);
+    band.style.setProperty('--cu', u + 'px');
+  }
+
+  function f(n) { return Math.round(n * 10) / 10; }
+  // Rounded quad: points are [TL, TR, BR, BL]
+  function roundedPath(p, r) {
+    var s = '';
+    for (var k = 0; k < 4; k++) {
+      var a = p[(k + 3) % 4], b = p[k], c = p[(k + 1) % 4];
+      var v1x = a[0] - b[0], v1y = a[1] - b[1], v2x = c[0] - b[0], v2y = c[1] - b[1];
+      var l1 = Math.sqrt(v1x * v1x + v1y * v1y) || 1, l2 = Math.sqrt(v2x * v2x + v2y * v2y) || 1;
+      s += (k === 0 ? 'M' : 'L') + f(b[0] + v1x / l1 * r) + ' ' + f(b[1] + v1y / l1 * r) +
+        ' Q' + f(b[0]) + ' ' + f(b[1]) + ' ' + f(b[0] + v2x / l2 * r) + ' ' + f(b[1] + v2y / l2 * r) + ' ';
+    }
+    return s + 'Z';
+  }
+  function norm(x) { return Math.min(Math.abs(x - CX) / 706, 1.6); }
+
+  var offset = 0;
+  function render() {
+    var rightU = leftU + bandW / u;
+    for (var i = 0; i < N; i++) {
+      var c = cards[i];
+      var t = ((i * P + offset) % L + L) % L - L / 2;
+      var x = CX + t * (1 + 0.083 * (t / 706) * (t / 706));
+      var d = norm(x);
+      var w = 170 + 48 * d * d;
+      var xl = x - w / 2, xr = x + w / 2;
+      if (xr < leftU - 10 || xl > rightU + 10) {
+        if (!c.hidden) { c.el.style.visibility = 'hidden'; c.hidden = true; }
+        continue;
+      }
+      if (c.hidden) { c.el.style.visibility = ''; c.hidden = false; }
+      var hl = 280 + 92 * Math.pow(norm(xl), 2.6);
+      var hr = 280 + 92 * Math.pow(norm(xr), 2.6);
+      var H = Math.max(hl, hr);
+      var yc = 687 - 12 * d * d;
+      var Wp = w * u, Hp = H * u;
+      var pts = [
+        [0, (H - hl) / 2 * u], [Wp, (H - hr) / 2 * u],
+        [Wp, (H + hr) / 2 * u], [0, (H + hl) / 2 * u]
+      ];
+      var st = c.el.style;
+      st.width = f(Wp) + 'px';
+      st.height = f(Hp) + 'px';
+      st.transform = 'translate3d(' + f((xl - leftU) * u) + 'px,' + f((yc - H / 2 - topU) * u) + 'px,0)';
+      var clip = 'path("' + roundedPath(pts, 15 * u) + '")';
+      st.clipPath = clip; st.webkitClipPath = clip;
+      if (c.tag) {
+        c.tag.style.bottom = f((H - Math.min(hl, hr)) / 2 * u + 12 * u) + 'px';
+        c.tag.style.maxWidth = f(Wp - 24 * u) + 'px';
+      }
+    }
+  }
+
+  // ---- Animation loop (time-based) ----
+  var vel = 0, dragging = false, visible = true, raf = 0, last = 0;
+  function frame(now) {
+    raf = 0;
+    var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    last = now;
+    if (!dragging) {
+      offset += ((REDUCED_MOTION ? 0 : SPEED) + vel) * dt;
+      vel *= Math.pow(0.05, dt);              // momentum loses ~95% per second
+      if (Math.abs(vel) < 1) vel = 0;
+    }
+    offset = ((offset % L) + L) % L;
+    render();
+    if (visible && (!REDUCED_MOTION || vel || dragging)) raf = requestAnimationFrame(frame);
+    else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  // ---- Drag / fling ----
+  var pid = null, startX = 0, lastX = 0, lastT = 0, moved = false;
+  band.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pid = e.pointerId; startX = lastX = e.clientX; lastT = performance.now();
+    moved = false; vel = 0;
+  });
+  band.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - startX) < 6) return;
+      dragging = true; moved = true;
+      band.classList.add('is-dragging');
+      try { band.setPointerCapture(pid); } catch (err) { /* ignore */ }
+    }
+    var now = performance.now();
+    var dx = (e.clientX - lastX) / u;
+    var dts = Math.max(now - lastT, 1) / 1000;
+    offset += dx;                                // follows the pointer 1:1
+    vel = Math.max(-4000, Math.min(4000, vel * 0.5 + (dx / dts) * 0.5));
+    lastX = e.clientX; lastT = now;
+    kick();
+  });
+  function endDrag(e) {
+    if (e.pointerId !== pid) return;
+    pid = null;
+    if (dragging) {
+      dragging = false;
+      band.classList.remove('is-dragging');
+      if (performance.now() - lastT > 120) vel = 0; // held still before letting go
+      kick();
+    }
+  }
+  band.addEventListener('pointerup', endDrag);
+  band.addEventListener('pointercancel', endDrag);
+  // A drag shouldn't count as a click on the card underneath
+  band.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+  band.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  // ---- Lifecycle ----
+  measure();
+  render();
+  window.addEventListener('resize', function () { measure(); render(); }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) kick();
+    }).observe(band);
+  }
+  kick();
+
+  // ---- One-time entrance ----
+  if (REDUCED_MOTION || !band.animate) return;
+  var ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  function enter(sel, keyframes, delay, duration, step) {
+    document.querySelectorAll(sel).forEach(function (el, n) {
+      el.animate(keyframes, { duration: duration, delay: delay + n * (step || 0), easing: ease, fill: 'backwards' });
     });
+  }
+  enter('.sc-badge', [{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'scale(1)' }], 80, 650);
+  enter('.sc-line', [
+    { opacity: 0, transform: 'translateY(40px)', filter: 'blur(12px)' },
+    { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' }
+  ], 220, 950, 140);
+  enter('.sc-sub', [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], 560, 800);
+  enter('.sc-band', [{ opacity: 0, transform: 'translateY(90px)' }, { opacity: 1, transform: 'translateY(0)' }], 700, 1200);
+  enter('.sc-cta', [{ opacity: 0, transform: 'scale(0.85)' }, { opacity: 1, transform: 'scale(1)' }], 1000, 700);
+  enter('.sc-note', [{ opacity: 0 }, { opacity: 1 }], 1250, 700, 150);
+  document.querySelectorAll('.sc-doodle path').forEach(function (p, n) {
+    p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+      { duration: 650, delay: 1150 + n * 110, easing: 'ease-out', fill: 'backwards' });
   });
 })();
 

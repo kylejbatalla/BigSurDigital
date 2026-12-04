@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <!-- Fonts load async (non-render-blocking); system fonts show instantly, then swap in -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"
       rel="stylesheet" />
   </noscript>
   <link rel="canonical" href="https://big-sur.digital/" />
@@ -50,7 +50,6 @@
         </div>
       </a>
       <div class="nav-links" id="navLinks">
-        <a href="#work">Current Work</a>
         <a href="#services">How It Works</a>
         <a href="#why">Why Us?</a>
         <a href="#about">About</a>
@@ -60,89 +59,39 @@
     </nav>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="aurora a1"></div>
-      <div class="aurora a2"></div>
-      <div class="aurora a3"></div>
-      <div class="grid-overlay"></div>
-    </div>
-    <div class="wrap hero-layout">
-      <div class="hero-text">
-        <h1 class="hero-rise d2">We Build Professional Websites That Grow With Your Business.</h1>
-        <p>Professional Web Development Services Based in Monterey County Ca.</p>
-      </div>
+  <!-- HERO + CURRENT WORK: curved, draggable carousel of client sites -->
+  <section class="hero showcase" id="work">
+    <h1 class="sc-title"><span class="sc-line">We Build Websites</span><span class="sc-line">That Grow Your Business</span></h1>
+    <p class="sc-sub">Professional web development based in the Monterey County. These are real client sites we've built and still maintain. Drag to explore, or tap one to visit it live.</p>
 
-      <div class="hero-visual hero-rise d2" aria-hidden="true">
-        <div class="laptop" id="laptop">
-          <div class="screen">
-            <div class="browser-bar">
-              <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
-              <span class="b-url">yourbusiness.com</span>
-            </div>
-            <div class="mini-page">
-              <div class="mini-scroll">
-                <div class="mini-nav">
-                  <span class="mini-logo"></span>
-                  <span class="mini-links"><i></i><i></i><i></i></span>
-                </div>
-                <div class="mini-hero">
-                  <div class="mini-copy">
-                    <span class="mini-chip"></span>
-                    <span class="mini-h1"></span>
-                    <span class="mini-h1 short"></span>
-                    <span class="mini-line"></span>
-                    <span class="mini-line short"></span>
-                    <span class="mini-btn"></span>
-                  </div>
-                  <div class="mini-media">
-                    <div class="logo-3d" id="logo3d">
-                      <img src="resources/logo-3d-512.webp" alt="" width="512" height="512" />
-                    </div>
-                  </div>
-                </div>
-                <div class="mini-cards">
-                  <div class="mini-card"><i class="mc-img"></i><i class="mc-line"></i><i class="mc-line short"></i></div>
-                  <div class="mini-card"><i class="mc-img"></i><i class="mc-line"></i><i class="mc-line short"></i></div>
-                  <div class="mini-card"><i class="mc-img"></i><i class="mc-line"></i><i class="mc-line short"></i></div>
-                </div>
-                <div class="mini-footer"></div>
-              </div>
-            </div>
-          </div>
-          <div class="laptop-base"></div>
-        </div>
+    <div class="sc-note sc-note-work" aria-hidden="true">Real client<br />sites, live now!</div>
+    <svg class="sc-doodle sc-arrow-work" viewBox="0 0 170 150" aria-hidden="true">
+      <path pathLength="1" d="M128 6 C160 50 120 92 80 96 C50 99 48 70 72 66 C96 62 92 112 30 140" />
+      <path pathLength="1" d="M38 126 L30 140 L46 143" />
+    </svg>
 
-        <!-- Phone mockup: the same mini site, mobile view -->
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="p-page">
-              <div class="p-scroll">
-                <div class="p-nav">
-                  <span class="p-logo"></span>
-                  <span class="p-burger"><i></i><i></i><i></i></span>
-                </div>
-                <div class="p-hero">
-                  <div class="logo-3d">
-                    <img src="resources/logo-3d-512.webp" alt="" width="512" height="512" />
-                  </div>
-                  <span class="p-h1"></span>
-                  <span class="p-h1 short"></span>
-                  <span class="p-line"></span>
-                  <span class="p-btn"></span>
-                </div>
-                <div class="mini-card p-card"><i class="mc-img"></i><i class="mc-line"></i><i class="mc-line short"></i></div>
-                <div class="mini-card p-card"><i class="mc-img"></i><i class="mc-line"></i><i class="mc-line short"></i></div>
-                <div class="p-footer"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="sc-band" id="scBand" role="region" aria-label="Websites we've built">
+      <div class="sc-track" id="scTrack">
+        <a class="sc-card" href="https://markellybookings.com/" target="_blank" rel="noopener" draggable="false">
+          <img src="resources/work-markelly.webp" alt="Markelly Bookings website: booking system for a local DJ and videographer" width="1000" height="724" draggable="false" />
+          <span class="sc-tag"><i><svg viewBox="0 0 24 24"><path d="M8 16 L16 8 M9 8 H16 V15" /></svg></i><span class="sc-name">Markelly Bookings</span></span>
+        </a>
+        <a class="sc-card" href="https://bobotsbakery.com/" target="_blank" rel="noopener" draggable="false">
+          <img src="resources/bobotsbakeryhero.png" alt="Bobot's Bakery website with online ordering" width="1000" height="742" draggable="false" />
+          <span class="sc-tag"><i><svg viewBox="0 0 24 24"><path d="M8 16 L16 8 M9 8 H16 V15" /></svg></i><span class="sc-name">Bobot's Bakery</span></span>
+        </a>
+        <a class="sc-card" href="https://marksspotlesspanes.com/" target="_blank" rel="noopener" draggable="false">
+          <img src="resources/markshero.png" alt="Mark's Spotless Panes website for a window and solar panel cleaning company" width="1000" height="717" draggable="false" />
+          <span class="sc-tag"><i><svg viewBox="0 0 24 24"><path d="M8 16 L16 8 M9 8 H16 V15" /></svg></i><span class="sc-name">Mark's Spotless Panes</span></span>
+        </a>
+        <a class="sc-card" href="https://kylejbatalla.github.io/FeelAtHomeSalinas/" target="_blank" rel="noopener" draggable="false">
+          <img src="resources/feelathomehero.png" alt="Mark's Spotless Panes website for a window and solar panel cleaning company" width="1000" height="717" draggable="false" />
+          <span class="sc-tag"><i><svg viewBox="0 0 24 24"><path d="M8 16 L16 8 M9 8 H16 V15" /></svg></i><span class="sc-name">Mark's Spotless Panes</span></span>
+        </a>
       </div>
     </div>
-    <div class="scroll-cue">Scroll to view more</div>
+
+    <div class="sc-cta"><a href="#contact" class="sc-btn">Get a Free Quote</a></div>
   </section>
 
   <!-- DID YOU KNOW -->
@@ -160,79 +109,8 @@
     </div>
   </section>
 
-  <!-- CURRENT WORK -->
-  <section class="templates" id="work">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2>What We've Built</h2>
-        <p>Current clients, and websites we currently maintain.</p>
-      </div>
-
-      <div class="work-grid stagger">        
-        <!-- CLIENT PROJECT -->
-        <article class="work-card spotlight">
-          <div class="thumb ph3">
-            <span class="badge badge-project">Client Project</span>
-            <span class="placeholder">
-              <img src="resources/MKBookings.png" alt="Mark's Spotless Panes website" loading="lazy" />
-            </span>
-          </div>
-          <div class="body">
-            <h3>Markelly Bookings</h3>
-            <p>Website and full manageable booking system for a local DJ/Videographer.</p>
-            <div class="tags"><span>Full booking system</span><span>Local business</span><span>Full stack react app</span></div>
-            <a href="https://markellybookings.com/" class="btn btn-outline">Visit Site</a>
-          </div>
-        </article>
-
-        <!-- CLIENT PROJECT -->
-        <article class="work-card spotlight">
-          <div class="thumb ph1">
-            <span class="badge badge-project">Client Project</span>
-            <span class="placeholder">
-              <img src="resources/bobotsbakeryhero.png" alt="Bobot's Bakery website" loading="lazy" />
-            </span>
-          </div>
-          <div class="body">
-            <h3>Bobot's Bakery</h3>
-            <p>Website for an at-home bakery business featuring a fully working online ordering system.</p>
-            <div class="tags"><span>Full ordering system</span><span>Local Business</span><span>Full stack Next.js app</span></div>
-            <a href="https://bobotsbakery.com/" class="btn btn-outline">Visit Site</a>
-          </div>
-        </article>
-
-        <article class="work-card spotlight">
-          <div class="thumb ph3">
-            <span class="badge badge-project">Client Project</span>
-            <span class="placeholder">
-              <img src="resources/markshero.png" alt="Mark's Spotless Panes website" loading="lazy" />
-            </span>
-          </div>
-          <div class="body">
-            <h3>Mark's Spotless Panes</h3>
-            <p>Website for a bay-area based window/solar panel cleaning company.</p>
-            <div class="tags"><span>Custom Build</span></div>
-            <a href="https://marksspotlesspanes.com/" class="btn btn-outline">Visit Site</a>
-          </div>
-        </article>
-
-      </div>
-      <p class="work-note">Want something like this for your business? Tell me about your project
-        and I'll build it from scratch. Click below for a free quote.</p>
-      <div class="why-cta">
-        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS + WHY US: shared aurora background; content scrolls over it -->
+  <!-- HOW IT WORKS + WHY US -->
   <div class="flow-zone">
-    <div class="flow-bg" aria-hidden="true">
-      <div class="aurora a1"></div>
-      <div class="aurora a2"></div>
-      <div class="aurora a3"></div>
-    </div>
-
   <!-- HOW IT WORKS -->
   <section class="process" id="services">
     <div class="process-pin-space">
@@ -245,7 +123,7 @@
           <ol class="timeline">
         <li class="tl-item">
           <div class="tl-marker">1</div>
-          <div class="card tl-card spotlight">
+          <div class="card tl-card">
             <h3>Discovery & Design</h3>
             <p>We learn about your business, your customers, and your goals. Then we create a custom website mockup for you to review. 
               Together, we refine the design until it looks exactly the way you want.</p>
@@ -253,7 +131,7 @@
         </li>
         <li class="tl-item">
           <div class="tl-marker">2</div>
-          <div class="card tl-card spotlight">
+          <div class="card tl-card">
             <h3>Building Your Website</h3>
             <p>We build your website with clean, fast code—mobile and tablet optimized, tuned for Google Search,
               and complete with contact forms, maps, and anything else your business needs.</p>
@@ -261,14 +139,14 @@
         </li>
         <li class="tl-item">
           <div class="tl-marker">3</div>
-          <div class="card tl-card spotlight">
+          <div class="card tl-card">
             <h3>Testing & Full Demo</h3>
             <p>Before launch, we thoroughly test your website across devices and browsers. Together, we'll verify forms, links, speed, and layout to make sure everything works exactly as expected.</p>
           </div>
         </li>
         <li class="tl-item">
           <div class="tl-marker">4</div>
-          <div class="card tl-card spotlight">
+          <div class="card tl-card">
             <h3>Launch Day</h3>
             <p>We handle the technical side of going live: your domain, hosting, security, and getting your
               website in front of Google, so customers can start finding you online.</p>
@@ -276,7 +154,7 @@
         </li>
         <li class="tl-item">
           <div class="tl-marker">5</div>
-          <div class="card tl-card spotlight">
+          <div class="card tl-card">
             <h3>Continuous Iteration &amp; Improvements</h3>
             <p>Your website should grow with your business. We keep it secure, updated, and running smoothly while making 
               improvements as your needs evolve. You focus on your business—we'll handle the website.</p>
@@ -450,7 +328,6 @@
       <div class="foot-links">
         <a href="#services">How It Works</a>
         <a href="#why">Why Us?</a>
-        <a href="#work">Current Work</a>
         <a href="#about">About</a>
       </div>
       <div>© <span id="year"></span> Big Sur Digital · Monterey County, CA</div>

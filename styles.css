@@ -140,40 +140,6 @@ header.hero-mode .nav-links a:not(.btn):hover { color: #fff; }
   background: var(--bg);
 }
 
-/* Animated background: drifting aurora glows + faint blueprint grid */
-.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-/* No filter: blur() here — the radial gradients are already soft, and GPU blur
-   at this size is what made mobile rendering crawl */
-.aurora { position: absolute; border-radius: 50%; will-change: transform; }
-.aurora.a1 {
-  width: 55vw; height: 55vw; top: -22%; left: -12%;
-  background: radial-gradient(circle, rgba(21, 101, 192, 0.4), transparent 65%);
-  animation: aurora-drift 19s ease-in-out infinite alternate;
-}
-.aurora.a2 {
-  width: 46vw; height: 46vw; top: 8%; right: -14%;
-  background: radial-gradient(circle, rgba(100, 181, 246, 0.28), transparent 65%);
-  animation: aurora-drift 23s ease-in-out infinite alternate-reverse;
-}
-.aurora.a3 {
-  width: 60vw; height: 40vw; bottom: -25%; left: 18%;
-  background: radial-gradient(circle, rgba(11, 79, 138, 0.45), transparent 65%);
-  animation: aurora-drift 27s ease-in-out infinite alternate;
-}
-@keyframes aurora-drift {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(6vw, 4vh) scale(1.15); }
-}
-.grid-overlay {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(100, 181, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 181, 246, 0.06) 1px, transparent 1px);
-  background-size: 54px 54px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 25%, transparent 75%);
-}
-
 /* Seamless fade into the page below */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -484,13 +450,6 @@ section { padding: 110px 0; position: relative; }
   border-color: var(--border-bright);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 50px rgba(40, 128, 201, 0.12);
 }
-/* Mouse-follow spotlight (JS sets --mx / --my) */
-.spotlight::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(100, 181, 246, 0.1), transparent 65%);
-  opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 0;
-}
-.spotlight:hover::before { opacity: 1; }
 .card > *, .compare-card > *, .work-card > * { position: relative; z-index: 1; }
 
 /* ---------- How It Works (timeline) ---------- */
@@ -498,24 +457,25 @@ section { padding: 110px 0; position: relative; }
    holds on screen while scrolling walks through the steps. Every step stays
    compact (number + title); only the active one expands to show its text,
    so the whole timeline never takes more than one screen. */
-.process { padding: 0; }
+.process {
+  padding: 0;
+  /* Same background as the Contact section */
+  background: var(--bg-3);
+  border-top: 1px solid var(--border);
+}
 .process-pin-space { height: 250vh; position: relative; }
 .process-sticky {
+  background:
+    radial-gradient(900px 500px at 15% 0%, rgba(21, 101, 192, 0.22), transparent 60%),
+    radial-gradient(700px 500px at 90% 100%, rgba(100, 181, 246, 0.12), transparent 60%);
   position: sticky; top: 0; min-height: 100svh;
   display: flex; flex-direction: column;
   /* vertically centered in the viewport */
   justify-content: center;
   padding: 64px 0 40px;
 }
-/* Shared backdrop for How It Works + Why Us: one aurora layer sticks to the
-   viewport for the whole zone while both sections' content scrolls over it */
 .flow-zone { position: relative; }
 .flow-zone > section { position: relative; z-index: 1; }
-.flow-bg {
-  position: sticky; top: 0; height: 100svh;
-  margin-bottom: -100svh; /* takes no scroll space of its own */
-  z-index: 0; overflow: hidden; pointer-events: none;
-}
 .process-sticky .section-head { margin-bottom: 36px; }
 .timeline {
   list-style: none; max-width: 760px; margin: 0 auto; width: 100%;
@@ -795,6 +755,148 @@ footer { background: #04060a; color: var(--muted); padding: 48px 0; border-top: 
 .foot a:hover { color: #fff; }
 .foot-links { display: flex; gap: 22px; }
 
+/* ============================================================
+   SHOWCASE HERO (hero + "What We've Built" combined)
+   Desktop is laid out on a 1440×1080 design frame, scaled by --u
+   and centred in the viewport; the card band spans the full width.
+   ============================================================ */
+.hero.showcase { display: block; padding: 0; background: var(--bg); }
+.hero.showcase::after { display: none; }
+.showcase .sc-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 500; color: var(--sky); white-space: nowrap;
+  background: rgba(100, 181, 246, 0.1); border: 1px solid rgba(100, 181, 246, 0.25);
+  border-radius: 999px; max-width: none; text-shadow: none; margin: 0;
+}
+.showcase .sc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 10px var(--sky); }
+.showcase .sc-title {
+  font-family: inherit; font-weight: 800; color: #fff; text-align: center;
+  max-width: none; margin: 0; text-shadow: none;
+}
+.showcase .sc-line { display: block; letter-spacing: -0.03em; }
+.showcase .sc-sub { color: var(--muted); text-align: center; max-width: none; margin: 0; text-shadow: none; }
+.showcase .sc-note {
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 600;
+  color: var(--sky); line-height: 0.95; white-space: nowrap; pointer-events: none;
+}
+.showcase .sc-doodle {
+  fill: none; stroke: var(--sky); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none;
+}
+.showcase .sc-doodle path { stroke-dasharray: 1; }
+.showcase .sc-cta {
+  width: max-content; border: 1.5px dashed rgba(100, 181, 246, 0.55); border-radius: 999px;
+}
+.showcase .sc-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--grad); color: #fff; font-weight: 600; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(40, 128, 201, 0.35);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+.showcase .sc-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(40, 128, 201, 0.55), var(--glow); }
+
+/* Card band. Without JS the cards are a simple centred row. */
+.showcase .sc-band { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.showcase .sc-track { display: flex; justify-content: center; flex-wrap: wrap; gap: 26px; padding: 20px; }
+.showcase .sc-card {
+  position: relative; display: block; width: 200px; height: 300px; flex-shrink: 0;
+  border-radius: 15px; overflow: hidden; background: #0d1422; -webkit-user-drag: none;
+}
+.showcase .sc-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 30%;
+  pointer-events: none; -webkit-user-drag: none; transition: opacity 0.6s ease, filter 0.3s ease;
+}
+.showcase .sc-card:hover img { filter: brightness(1.1); }
+.showcase .sc-tag {
+  position: absolute; left: calc(12 * var(--cu, 1px)); bottom: 12px;
+  display: inline-flex; align-items: center; gap: calc(7 * var(--cu, 1px));
+  padding: calc(4 * var(--cu, 1px)) calc(11 * var(--cu, 1px)) calc(4 * var(--cu, 1px)) calc(4 * var(--cu, 1px));
+  font-size: max(10px, calc(12.5 * var(--cu, 1px))); font-weight: 600; color: #fff; line-height: 1.2;
+  background: rgba(10, 16, 28, 0.42); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.showcase .sc-tag i {
+  flex-shrink: 0; display: grid; place-items: center; border-radius: 50%;
+  width: max(18px, calc(22 * var(--cu, 1px))); height: max(18px, calc(22 * var(--cu, 1px)));
+  background: rgba(255, 255, 255, 0.22);
+}
+.showcase .sc-tag svg { width: 62%; height: 62%; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.showcase .sc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* JS on: cards become absolutely positioned curved quads */
+.sc-js .showcase .sc-band { cursor: grab; }
+.sc-js .showcase .sc-band.is-dragging { cursor: grabbing; }
+.sc-js .showcase .sc-track { position: absolute; inset: 0; display: block; padding: 0; }
+.sc-js .showcase .sc-card { position: absolute; left: 0; top: 0; border-radius: 0; will-change: transform; }
+.sc-js .showcase .sc-card img { opacity: 0; }
+.sc-js .showcase .sc-card img.is-loaded { opacity: 1; }
+
+@media (min-width: 821px) {
+  .hero.showcase {
+    --u: min(100vw / 1440, 100vh / 1080);
+    --fx: calc(50% - 720 * var(--u));
+    --fy: calc(50% - 540 * var(--u));
+    height: 100vh; height: 100svh; min-height: calc(1080 * var(--u));
+  }
+  .showcase .sc-badge, .showcase .sc-title, .showcase .sc-sub, .showcase .sc-doodle,
+  .showcase .sc-note, .showcase .sc-cta { position: absolute; z-index: 2; }
+  .showcase .sc-badge {
+    left: 0; right: 0; margin: 0 auto; width: max-content;
+    top: calc(var(--fy) + 115 * var(--u)); height: calc(37 * var(--u));
+    padding: 0 calc(18 * var(--u)); font-size: calc(16.6 * var(--u));
+  }
+  .showcase .sc-title {
+    left: 0; right: 0; top: calc(var(--fy) + 176 * var(--u));
+    font-size: calc(80 * var(--u)); line-height: calc(90 * var(--u));
+  }
+  .showcase .sc-sub {
+    left: 0; right: 0; margin: 0 auto; width: calc(680 * var(--u));
+    top: calc(var(--fy) + 394 * var(--u));
+    font-size: calc(20.8 * var(--u)); line-height: calc(32 * var(--u));
+  }
+  .showcase .sc-note-work {
+    left: calc(var(--fx) + 1236 * var(--u)); top: calc(var(--fy) + 312 * var(--u));
+    font-size: calc(34 * var(--u)); transform: rotate(14deg); transform-origin: left top;
+  }
+  .showcase .sc-arrow-work {
+    left: calc(var(--fx) + 1158 * var(--u)); top: calc(var(--fy) + 402 * var(--u));
+    width: calc(170 * var(--u)); height: calc(150 * var(--u));
+  }
+  .showcase .sc-band {
+    position: absolute; left: 0; right: 0; z-index: 1;
+    top: calc(var(--fy) + 470 * var(--u)); height: calc(420 * var(--u));
+  }
+  .showcase .sc-cta {
+    left: 0; right: 0; margin: 0 auto;
+    top: calc(var(--fy) + 901 * var(--u)); padding: calc(7 * var(--u)) calc(8 * var(--u));
+  }
+  .showcase .sc-btn { height: calc(58 * var(--u)); padding: 0 calc(32 * var(--u)); font-size: calc(18 * var(--u)); }
+  .showcase .sc-note-quote {
+    left: calc(var(--fx) + 446 * var(--u)); top: calc(var(--fy) + 893 * var(--u));
+    font-size: calc(32 * var(--u)); transform: rotate(-12deg); transform-origin: left top;
+  }
+  .showcase .sc-arrow-quote {
+    left: calc(var(--fx) + 545 * var(--u)); top: calc(var(--fy) + 905 * var(--u));
+    width: calc(60 * var(--u)); height: calc(40 * var(--u));
+  }
+}
+
+@media (max-width: 820px) {
+  .hero.showcase {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    min-height: 100vh; min-height: 100svh; padding: 118px 0 48px;
+  }
+  .showcase .sc-badge { height: 32px; padding: 0 14px; font-size: 13.5px; margin-bottom: 20px; }
+  .showcase .sc-title { font-size: clamp(38px, 10.5vw, 56px); line-height: 1.04; padding: 0 16px; margin-bottom: 18px; }
+  .showcase .sc-sub { font-size: 16px; line-height: 1.6; padding: 0 22px; max-width: 520px; }
+  .showcase .sc-note-work, .showcase .sc-arrow-work, .showcase .sc-arrow-quote { display: none; }
+  .showcase .sc-band { width: 100%; height: 250px; margin: 30px 0 28px; }
+  .showcase .sc-cta { padding: 6px 7px; }
+  .showcase .sc-btn { height: 52px; padding: 0 28px; font-size: 16.5px; }
+  .showcase .sc-note-quote { margin-top: 14px; font-size: 26px; transform: rotate(-4deg); }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .nav-links { display: none; }
@@ -829,19 +931,6 @@ footer { background: #04060a; color: var(--muted); padding: 48px 0; border-top: 
   .hero-visual { margin-top: 14px; }
   .phone { width: 92px; left: -4%; bottom: -9%; }
   .logo-3d { width: 76px; height: 76px; }
-  /* Auroras: vw-based sizes get tiny on phones — make them bigger and brighter */
-  .aurora.a1 {
-    width: 120vw; height: 120vw; top: -12%; left: -35%;
-    background: radial-gradient(circle, rgba(21, 101, 192, 0.55), transparent 65%);
-  }
-  .aurora.a2 {
-    width: 105vw; height: 105vw; top: 24%; right: -40%;
-    background: radial-gradient(circle, rgba(100, 181, 246, 0.4), transparent 65%);
-  }
-  .aurora.a3 {
-    width: 130vw; height: 90vw; bottom: -18%; left: -15%;
-    background: radial-gradient(circle, rgba(11, 79, 138, 0.6), transparent 65%);
-  }
   .work-card .thumb img { object-position: center 60%; }
   section { padding: 84px 0; }
 }
@@ -893,7 +982,7 @@ footer { background: #04060a; color: var(--muted); padding: 48px 0; border-top: 
   .reveal, .drop-in, .stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   .hero-rise { opacity: 1; transform: none; animation: none; }
   .eyebrow::before, .scroll-cue { animation: none; }
-  .aurora, .mini-scroll, .mini-h1, .mini-btn, .float-chip, .p-scroll, .p-h1 { animation: none !important; }
+  .mini-scroll, .mini-h1, .mini-btn, .float-chip, .p-scroll, .p-h1 { animation: none !important; }
   .why-list > li { opacity: 1 !important; transform: none !important; animation: none !important; }
   .tl-item { opacity: 1 !important; transform: none !important; }
   .why-pin-space { height: auto; }
