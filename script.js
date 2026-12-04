@@ -406,14 +406,16 @@ function makeMobileReveal(items, className) {
   if (!band || !track) return;
   document.documentElement.classList.add('sc-js');
 
-  var N = 15;          // cards in the loop (the client sites repeat)
   var P = 196;         // pitch between card centres, in units
-  var L = N * P;       // loop length
   var CX = 720;        // centre line of the 1440-unit frame
   var SPEED = -50;     // auto-scroll, units per second (right to left)
 
   var originals = Array.prototype.slice.call(track.querySelectorAll('.sc-card'));
   if (!originals.length) return;
+  // At least 15 cards in the loop, rounded up to a whole number of sets so
+  // the sites always repeat in the same order
+  var N = Math.ceil(15 / originals.length) * originals.length;
+  var L = N * P;       // loop length
   var cards = [];
   for (var i = 0; i < N; i++) {
     var el;

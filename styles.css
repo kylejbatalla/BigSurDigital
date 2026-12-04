@@ -890,8 +890,17 @@ footer { background: #04060a; color: var(--muted); padding: 48px 0; border-top: 
   .showcase .sc-badge { height: 32px; padding: 0 14px; font-size: 13.5px; margin-bottom: 20px; }
   .showcase .sc-title { font-size: clamp(38px, 10.5vw, 56px); line-height: 1.04; padding: 0 16px; margin-bottom: 18px; }
   .showcase .sc-sub { font-size: 16px; line-height: 1.6; padding: 0 22px; max-width: 520px; }
-  .showcase .sc-note-work, .showcase .sc-arrow-work, .showcase .sc-arrow-quote { display: none; }
-  .showcase .sc-band { width: 100%; height: 250px; margin: 30px 0 28px; }
+  .showcase .sc-arrow-quote { display: none; }
+  /* "Real client sites" note sits above the cards, off to the right, with a small arrow down */
+  .showcase .sc-note-work {
+    position: relative; z-index: 2; align-self: flex-end;
+    margin: 18px 30px 0 0; font-size: 24px; text-align: left; transform: rotate(6deg);
+  }
+  .showcase .sc-arrow-work {
+    position: relative; z-index: 2; align-self: flex-end;
+    width: 62px; height: 55px; margin: 2px 92px -34px 0;
+  }
+  .showcase .sc-band { width: 100%; height: 250px; margin: 0 0 24px; }
   .showcase .sc-cta { padding: 6px 7px; }
   .showcase .sc-btn { height: 52px; padding: 0 28px; font-size: 16.5px; }
   .showcase .sc-note-quote { margin-top: 14px; font-size: 26px; transform: rotate(-4deg); }
