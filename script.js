@@ -8,28 +8,21 @@ document.querySelectorAll('#navLinks a').forEach(function (a) {
   });
 });
 
-// Transparent nav over the hero; solid glass nav once scrolled past it.
+// Transparent nav only while at the very top of the page; as soon as the
+// user scrolls (including within the hero) it switches to the solid glass
+// nav so hero text never shows through / overlaps the nav links.
 (function () {
   var header = document.querySelector('header');
-  var hero = document.querySelector('.hero');
-  if (!header || !hero) return;
-  header.classList.add('hero-mode');
-
-  function headerHeight() { return header.offsetHeight || 80; }
-
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        header.classList.toggle('hero-mode', entry.isIntersecting);
-      });
-    }, { rootMargin: '-' + headerHeight() + 'px 0px 0px 0px', threshold: 0 });
-    observer.observe(hero);
-  } else {
-    window.addEventListener('scroll', function () {
-      var past = window.scrollY > (hero.offsetHeight - headerHeight());
-      header.classList.toggle('hero-mode', !past);
-    }, { passive: true });
+  if (!header) return;
+  var ticking = false;
+  function update() {
+    header.classList.toggle('hero-mode', window.scrollY <= 4);
+    ticking = false;
   }
+  update();
+  window.addEventListener('scroll', function () {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
 })();
 
 // Year
