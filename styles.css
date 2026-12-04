@@ -62,17 +62,17 @@ a { color: var(--sky); text-decoration: none; }
 }
 .btn-primary {
   background: var(--grad); color: #fff;
-  box-shadow: 0 8px 24px rgba(40, 128, 201, 0.35);
+  box-shadow: none;
 }
 .btn-primary-disabled {
   pointer-events: none;
   background: var(--muted); color: #fff;
-  box-shadow: 0 8px 24px rgba(40, 128, 201, 0.35);
+  box-shadow: none;
   justify-content: center;
 }
 .btn-primary:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 14px 40px rgba(40, 128, 201, 0.55), var(--glow);
+  box-shadow: none;
 }
 .btn-outline {
   background: rgba(255, 255, 255, 0.04); color: var(--ink);
@@ -675,12 +675,12 @@ section { padding: 110px 0; position: relative; }
 .stat span { color: var(--muted); font-size: 0.9rem; }
 .btn-linkedin {
   display: flex; align-items: center; gap: 10px; width: fit-content; margin: 26px auto 0;
-  background: #0a66c2; color: #fff; box-shadow: 0 8px 24px rgba(10, 102, 194, 0.35);
+  background: #0a66c2; color: #fff; box-shadow: none;
 }
 .btn-linkedin svg { width: 20px; height: 20px; }
 .btn-linkedin:hover {
   background: #1173d4; transform: translateY(-3px);
-  box-shadow: 0 14px 40px rgba(10, 102, 194, 0.5);
+  box-shadow: none;
 }
 
 /* ---------- Contact ---------- */
@@ -790,10 +790,10 @@ footer { background: #04060a; color: var(--muted); padding: 48px 0; border-top: 
 .showcase .sc-btn {
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--grad); color: #fff; font-weight: 600; border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(40, 128, 201, 0.35);
+  box-shadow: none;
   transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
 }
-.showcase .sc-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(40, 128, 201, 0.55), var(--glow); }
+.showcase .sc-btn:hover { transform: translateY(-2px); box-shadow: none; }
 
 /* Card band. Without JS the cards are a simple centred row. */
 .showcase .sc-band { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
