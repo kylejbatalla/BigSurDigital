@@ -4,6 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Content Security Policy: only these origins may run scripts or receive data.
+       Stops injected/compromised scripts from sending quote form data anywhere else.
+       If you add a new external script, font, or API, add its origin here. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bigsurdigital.bigsurdigital.workers.dev https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Big Sur Digital — Website Development & Design Services in Monterey County.</title>
   <meta name="description"
     content="Affordable and fast websites for small businesses in Monterey County. Custom web design, development, maintenance, SEO, and hosting." />
@@ -15,7 +21,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <!-- Fonts load async (non-render-blocking); system fonts show instantly, then swap in -->
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'" />
+    rel="stylesheet" media="print" data-async-css />
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"
       rel="stylesheet" />
@@ -62,7 +68,7 @@
   <!-- HERO + CURRENT WORK: curved, draggable carousel of client sites -->
   <section class="hero showcase" id="work">
     <h1 class="sc-title"><span class="sc-line">We Build Websites</span><span class="sc-line">That Grow Your Business</span></h1>
-    <p class="sc-sub">Professional web development based in the Monterey County. These are real client sites we've built and still maintain. Drag to explore, or tap one to visit it live.</p>
+    <p class="sc-sub">Professional web development based in the Monterey County.<br>Focus on running your business; Let us handle growing your online presence.</p>
 
     <div class="sc-note sc-note-work" aria-hidden="true">Real client<br />sites, live now!</div>
     <svg class="sc-doodle sc-arrow-work" viewBox="0 0 170 150" aria-hidden="true">
@@ -262,18 +268,18 @@
           </div>
         </div>
 
-        <form id="quoteForm" onsubmit="return handleSubmit(event)">
+        <form id="quoteForm" method="post">
           <div class="field">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" required />
+            <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required />
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required />
           </div>
           <div class="field">
             <label for="phone">Phone (optional)</label>
-            <input type="tel" id="phone" name="phone" />
+            <input type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel" />
           </div>
           <div class="field">
             <label for="interest">I'm interested in</label>
@@ -284,7 +290,7 @@
           </div>
           <div class="field">
             <label for="message">Tell me about your business</label>
-            <textarea id="message" name="message"
+            <textarea id="message" name="message" maxlength="5000"
               placeholder="What does your business do, and what do you need from a website?"></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Send Message</button>
